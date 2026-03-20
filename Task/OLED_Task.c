@@ -24,9 +24,17 @@ void OLED_Task(void const *argument) {
     // OLED_Printf(0, 32, OLED_8X16, "K3: %d", key_state[2]);
     // OLED_Printf(0, 48, OLED_8X16, "K4: %d", key_state[3]);
 
-    OLED_Printf(0, 0, OLED_8X16, "SPEED: %d", speed);
-    OLED_Printf(0, 16, OLED_8X16, "CNT: %d", cnt);
-    OLED_Printf(0, 32, OLED_8X16, "POSITION: %d", pos);
+    // OLED_Printf(0, 0, OLED_8X16, "SPEED: %d", speed);
+    // OLED_Printf(0, 16, OLED_8X16, "CNT: %d", cnt);
+    // OLED_Printf(0, 32, OLED_8X16, "POSITION: %d", pos);
+
+    OLED_Printf(0, 0, OLED_8X16, "Kp:%4.2f", Motor_PID.Kp);
+    OLED_Printf(0, 16, OLED_8X16, "Ki:%4.2f", Motor_PID.Ki);
+    OLED_Printf(0, 32, OLED_8X16, "Kd:%4.2f", Motor_PID.Kd);
+    OLED_Printf(64, 0, OLED_8X16, "Tg:%4.2f", speed);
+    OLED_Printf(64, 16, OLED_8X16, "Fb:%4d", cnt);
+    OLED_Printf(64, 32, OLED_8X16, "out:%4.2f", Motor_PID.out);
+
     OLED_Update();
 
     vTaskDelay(task_freq);

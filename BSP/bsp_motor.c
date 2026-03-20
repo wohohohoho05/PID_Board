@@ -6,9 +6,13 @@ int16_t pos;
 extern TIM_HandleTypeDef htim2;
 extern TIM_HandleTypeDef htim3;
 
+PID_t Motor_PID;
+float Motor_PID_Parameter[3] = {0.4, 0.3, 0};
+
 void Motor_Init(void) {
   HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
   HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
+  PID_Init(&Motor_PID, Motor_PID_Parameter, 100.0, 100.0);
 }
 
 void Get_CNT(void) {

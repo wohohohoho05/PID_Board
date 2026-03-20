@@ -3,7 +3,8 @@
 
 #include "main.h"
 
-extern int8_t speed;
+// extern int8_t speed;
+extern float speed;
 
 void Motor_Task(void const *argument);
 

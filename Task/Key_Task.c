@@ -6,7 +6,7 @@ uint8_t key_state[4];
 uint8_t last_key_state[4];
 
 void Key_Task(void const *argument) {
-  const TickType_t task_freq = 5;
+  const TickType_t task_freq = 40;
 
   while(1) {
     last_key_state[0] = key_state[0];
